@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="akA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2652F0"/><stop offset=".55" stop-color="#13277E"/><stop offset="1" stop-color="#060B24"/></linearGradient>
+    <radialGradient id="akB" cx=".2" cy=".1" r=".8"><stop offset="0" stop-color="#8AABFF" stop-opacity=".55"/><stop offset="1" stop-color="#8AABFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="akC" cx=".92" cy=".96" r=".62"><stop offset="0" stop-color="#2EE6A8" stop-opacity=".30"/><stop offset="1" stop-color="#2EE6A8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="akD" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#22D99B"/><stop offset="1" stop-color="#A6FFE0"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#akA)"/>
+  <rect width="1024" height="1024" fill="url(#akB)"/>
+  <rect width="1024" height="1024" fill="url(#akC)"/>
+  <path d="M370 612 630 516" fill="none" stroke="url(#akD)" stroke-width="80" stroke-linecap="round"/>
+  <path d="M298 790 512 236 726 790" fill="none" stroke="#FFFFFF" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
