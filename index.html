@@ -399,12 +399,13 @@ UI.imp=newImp();
 const store={mode:'init',key:null,offline:false,denied:false};
 const CFG={url:'https://rwldnejuesollfngjtxs.supabase.co',key:'sb_publishable_nY-xh7B83I4lgn9Z_vfMxQ_9qCBlU0m'};
 const KEY_RE=/^[A-Za-z0-9_-]{20,128}$/;
+// The code in the link wins, unless it was already refused here; then the code saved on this phone is used.
 function accessKey(){
-  let k=null;try{k=new URL(location.href).searchParams.get('k')}catch(e){}
-  if(k&&KEY_RE.test(k))LS.set('ack:key',k);else k=LS.get('ack:key');
-  return k&&KEY_RE.test(k)?k:null;
+  let u=null;try{u=new URL(location.href).searchParams.get('k')}catch(e){}
+  if(u&&KEY_RE.test(u)&&u!==LS.get('ack:bad'))return {k:u,url:true};
+  const s=LS.get('ack:key');return s&&KEY_RE.test(s)?{k:s,url:false}:null;
 }
-async function initStore(){store.key=accessKey();store.mode=store.key?'remote':'locked'}
+async function initStore(){const a=accessKey();store.key=a?a.k:null;store.fromUrl=!!(a&&a.url);store.mode=store.key?'remote':'locked'}
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
 async function rpc(op,payload){
   const r=await withTimeout(fetch(CFG.url+'/rest/v1/rpc/api',{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify({k:store.key,op,payload:payload||{}})}),12000);
@@ -415,9 +416,12 @@ const cacheDocs=docs=>LS.set('ack:cache',JSON.stringify({at:Date.now(),docs}));
 function cachedDocs(){try{const c=JSON.parse(LS.get('ack:cache')||'null');return c&&Array.isArray(c.docs)?c.docs:[]}catch(e){return []}}
 async function listDocs(){
   if(store.mode!=='remote')return [];
-  try{const res=await rpc('pull');const docs=(res.docs||[]).map(d=>({id:d.id,data:d.data||{}}));cacheDocs(docs);store.offline=false;return docs}
+  try{const res=await rpc('pull');const docs=(res.docs||[]).map(d=>({id:d.id,data:d.data||{}}));LS.set('ack:key',store.key);cacheDocs(docs);store.offline=false;return docs}
   catch(e){
-    if(e&&e.code==='denied'){store.mode='locked';store.denied=true;LS.del('ack:key');LS.del('ack:cache');throw e}
+    if(e&&e.code==='denied'){
+      if(store.fromUrl){LS.set('ack:bad',store.key);const s=LS.get('ack:key');if(s&&KEY_RE.test(s)&&s!==store.key){store.key=s;store.fromUrl=false;return listDocs()}}
+      else LS.del('ack:key');
+      store.mode='locked';store.denied=true;LS.del('ack:cache');throw e}
     const c=cachedDocs();if(c.length){store.offline=true;return c}throw e}
 }
 async function writeDoc(id,data){
@@ -1409,7 +1413,7 @@ const ACT={
     S.demo=true;S.settings={started:false,fx:{},fxDate:null,fxSrc:null};S.accounts=demoAccounts();UI.open={};UI.openAcct={};UI.fAcct=null;UI.imp=newImp();UI.sheet=null;UI.confirm=null;go('overview');toast('All data deleted')}
 };
 const FORMS={
-    unlock(fd){const c=String(fd.get('code')||'').trim();if(!KEY_RE.test(c)){toast('That code does not look right');return}LS.set('ack:key',c);location.reload()},
+    unlock(fd){const c=String(fd.get('code')||'').trim();if(!KEY_RE.test(c)){toast('That code does not look right');return}LS.set('ack:key',c);if(LS.get('ack:bad')===c)LS.del('ack:bad');location.replace(location.pathname)},
   fx(fd){const fx={};for(const [k,v] of fd){const n=num(v);if(n>0)fx[k]=n}if(S.demo){toast('Rates are saved once you start with your own data');return}
     S.settings.fx={...S.settings.fx,...fx};S.settings.fxDate=today();S.settings.fxSrc='Entered manually';saveSettings();closeSheet();toast('Rates updated')},
   pos(fd){const a=acct(UI.sheet.acctId),value=num(fd.get('value')),qty=num(fd.get('qty')),cost=num(fd.get('cost')),name=clean(fd.get('name'));
@@ -1457,7 +1461,7 @@ document.addEventListener('visibilitychange',async()=>{if(document.visibilitySta
 function renderLock(){
   S.ready=false;$('#sheet').innerHTML='';
   $('#view').innerHTML='<div class="lock"><img src="icons/logo.svg" alt="" width="72" height="72"><h1>ACKMAN</h1>'+
-    '<p>'+(store.denied?'This access code is no longer valid. Open your new personal link, or enter the new code.':'Open your personal ACKMAN link once on this phone, or enter your access code.')+'</p>'+
+    '<p>'+(store.denied?'This access code was not accepted. Check it, or open your personal link again.':'Open your personal ACKMAN link once on this phone, or enter your access code.')+'</p>'+
     '<form data-form="unlock"><input name="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Access code" aria-label="Access code"><button class="btn">Unlock</button></form></div>';
 }
 async function boot(){
