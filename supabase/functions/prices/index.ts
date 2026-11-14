@@ -4,7 +4,7 @@
 // Nothing is guessed: a source that fails is skipped, and the app keeps its last saved price, marked with its date.
 
 const SB_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const SB_PUBLIC_KEY = '__SB_PUBLIC_KEY__'; // the project's publishable key: public by design, the app ships it too
+const SB_PUBLIC_KEY = 'sb_publishable_nY-xh7B83I4lgn9Z_vfMxQ_9qCBlU0m'; // the project's publishable key: public by design, the app ships it too
 const UA = 'ACKMAN/1.0 (personal portfolio viewer)';
 const CORS = {
   'Access-Control-Allow-Origin': '*',

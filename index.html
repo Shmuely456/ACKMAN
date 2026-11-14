@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://rwldnejuesollfngjtxs.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>ACKMAN</title>
@@ -397,7 +397,7 @@ UI.imp=newImp();
 
 /* ---------- storage: private per-user documents, or this browser when unavailable ---------- */
 const store={mode:'init',key:null,offline:false,denied:false};
-const CFG={url:'__SB_URL__',key:'__SB_KEY__'};
+const CFG={url:'https://rwldnejuesollfngjtxs.supabase.co',key:'sb_publishable_nY-xh7B83I4lgn9Z_vfMxQ_9qCBlU0m'};
 const KEY_RE=/^[A-Za-z0-9_-]{20,128}$/;
 function accessKey(){
   let k=null;try{k=new URL(location.href).searchParams.get('k')}catch(e){}
