@@ -17,6 +17,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
+<script>
+(function(){function show(m){try{var d=document.getElementById('errbar');if(!d){d=document.createElement('div');d.id='errbar';d.setAttribute('role','alert');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:99;background:#B42318;color:#fff;font:13px/1.45 -apple-system,system-ui,sans-serif;padding:10px 12px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)';
+d.onclick=function(){d.remove()};document.body.appendChild(d)}d.textContent='Something went wrong: '+m+'. A screenshot of this message helps fix it. Tap to close.'}catch(e){}}
+window.addEventListener('error',function(e){show((e.message||'error')+(e.lineno?' (line '+e.lineno+':'+e.colno+')':''))});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;show(String((r&&(r.message||r.code))||r))})})();
+</script>
 <style>
 .lock{min-height:70vh;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;padding:24px 8px}
 .lock img{border-radius:18px;box-shadow:0 10px 30px rgba(40,70,200,.25)}
@@ -1453,7 +1460,7 @@ document.addEventListener('paste',ev=>{if(UI.tab!=='update'||UI.imp.stage!=='pic
   const t=ev.clipboardData&&ev.clipboardData.getData('text');if(t&&/[\t\n]/.test(t)){ev.preventDefault();handlePaste(t)}});
 function fromHash(){const h=(location.hash||'').replace('#','');return TABS.some(t=>t[0]===h)?h:'overview'}
 window.addEventListener('hashchange',()=>{const t=fromHash();if(t!==UI.tab){UI.tab=t;render()}});
-let rz=0;if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(drawHist)}).observe($('#view'));
+let rz=0,rzw=0;if(typeof ResizeObserver!=='undefined')new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(w===rzw)return;rzw=w;cancelAnimationFrame(rz);rz=requestAnimationFrame(drawHist)}).observe($('#view'));
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||!S.ready||store.mode!=='remote'||queue.size||UI.sheet||UI.imp.stage!=='pick'||UI.imp.busy)return;
   const keep={demo:S.demo,accounts:S.accounts,settings:S.settings,market:S.market};await load();
   if(S.loadErr){Object.assign(S,keep);S.loadErr=false;return}

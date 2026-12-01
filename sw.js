@@ -1,6 +1,6 @@
 // Offline shell for the installed app. Bump VERSION whenever app files change so phones pick up the new version.
 // Only this site's own files are cached; data and prices always come from the network.
-const VERSION = 'ack-2026-11-14-3';
+const VERSION = 'ack-2026-12-01-1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/logo.svg', 'icons/favicon-64.png'];
 
 self.addEventListener('install', e => {
