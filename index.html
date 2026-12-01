@@ -30,6 +30,7 @@ window.addEventListener('unhandledrejection',function(e){var r=e.reason;show(Str
 .lock h1{margin:0;font-size:22px;letter-spacing:.18em}
 .lock p{margin:0;max-width:340px;color:var(--muted);line-height:1.5}
 .lock form{display:flex;gap:8px;width:min(360px,100%)}
+.hidenote{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .lock input{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--line,rgba(0,0,0,.12));background:var(--card,#fff);color:inherit}
 </style>
 
@@ -1088,7 +1089,7 @@ function statusHtml(){
 function vBanner(){
   let h='';
   if(S.demo)h+='<div class="banner"><p><b>Sample data.</b> This is how your consolidated portfolio will look. These figures are not yours.</p><button class="btn sm" data-act="start">Start with my data</button></div>';
-  if(store.offline&&!S.demo)h+='<div class="note">Offline: showing the copy saved on this phone.</div>';
+  if(store.offline&&!S.demo)h+='<div class="note">Offline: showing the copy saved on this phone.</div>';if(UI.hide&&!S.demo)h+='<div class="note hidenote"><span>Amounts are hidden.</span><button class="btn sm" data-act="hide">Show amounts</button></div>';
   if(M.missing.length)h+='<div class="banner"><p><b>Missing exchange rate</b> for '+esc(M.missing.join(', '))+'. Holdings in these currencies are not counted.</p><button class="btn sm" data-act="settings">Enter rate</button></div>';
   return h;
 }
